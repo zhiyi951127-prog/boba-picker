@@ -1,17 +1,23 @@
 import random
 
 DRINKS = [
-    ("50嵐", "波霸奶茶"),
-    ("龜記", "紅柚翡翠"),
-    ("可不可", "熟成紅茶"),
-    ("迷客夏", "芋頭鮮奶"),
+    {"shop": "50嵐", "name": "波霸奶茶", "type": "奶類"},
+    {"shop": "迷客夏", "name": "芋頭鮮奶", "type": "奶類"},
+    {"shop": "可不可", "name": "熟成紅茶", "type": "茶類"},
+    {"shop": "得正", "name": "春烏龍", "type": "茶類"},
+    {"shop": "龜記", "name": "紅柚翡翠", "type": "果茶"},
+    {"shop": "麻古茶坊", "name": "楊枝甘露", "type": "果茶"},
 ]
 
-def pick_drink():
+def pick_drink(category=None):
+    if category:
+        pool = [d for d in DRINKS if d["type"] == category]
+        if pool:
+            return random.choice(pool)
     return random.choice(DRINKS)
 
 if __name__ == "__main__":
     print("=== 手搖飲選擇困難救星 ===")
-    shop, item = pick_drink()
-    print(f"今天推薦你喝：{shop} 的 {item}！")
-    
+    cat = input("想喝哪一類？(奶類/茶類/果茶，直接 Enter 隨機)：").strip()
+    drink = pick_drink(cat if cat else None)
+    print(f"今天推薦你喝：{drink['shop']} 的 {drink['name']} ({drink['type']})！")
