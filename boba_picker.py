@@ -19,10 +19,8 @@ def pick_drink(category=None):
     return random.choice(DRINKS)
 
 def recommend_sugar_ice(pref_sugar=None):
-    if pref_sugar in VALID_SUGAR:
-        sugar = pref_sugar
-    else:
-        sugar = random.choice(["無糖", "微糖", "半糖"])
+    # 刻意製造 Bug：忽略偏好，永遠回傳全糖
+    sugar = "全糖"
     ice = random.choice(["去冰", "微冰", "少冰"])
     return sugar, ice
 
